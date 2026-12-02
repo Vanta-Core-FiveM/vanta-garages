@@ -16,7 +16,7 @@ Config.VisuallyDamageCars = true   -- broken doors, windows and tyres come back 
 Config.SharedGarages = false       -- true: public garages show all your parked vehicles, not just the ones parked there
 Config.SharedJobGarages = false    -- true: everyone in the job / gang can see and take every vehicle parked in its garage
 Config.ClassSystem = false         -- true: a garage only takes the vehicle classes in its `category`
-Config.FuelResource = 'LegacyFuel' -- any fuel resource with GetFuel / SetFuel exports (else the game's own fuel level)
+Config.FuelResource = 'vanta-fuel' -- any fuel resource with GetFuel / SetFuel exports (else the game's own fuel level)
 Config.Warp = true                 -- put the player in the driver's seat when the vehicle comes out
 Config.DefaultGarage = 'pillboxgarage' -- vehicles with no garage set (e.g. just bought) show up here
 

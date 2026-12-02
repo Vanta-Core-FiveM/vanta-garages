@@ -1,19 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <title>Garage UI</title>
-        <link rel="stylesheet" href="style.css" />
-    </head>
-
-    <body>
-        <div class="container">
-            <div class="header">
-                <div class="garage-header" id="garage-header">Legion Square</div>
-                <img src="logo.png" id="garage-logo" alt="Garage Logo" class="garage-logo" />
-            </div>
-            <div class="vehicle-table" id="vehicle-container"></div>
+<head>
+<meta charset="utf-8">
+<title>vanta-garages</title>
+<link rel="stylesheet" href="vanta.css">
+<link rel="stylesheet" href="garage.css">
+</head>
+<body class="v-root">
+    <div class="garage is-hidden" id="garage">
+        <div class="v-panel garage__window">
+            <header class="garage__head">
+                <span class="garage__icon" id="icon"></span>
+                <div class="garage__title">
+                    <div class="v-eyebrow" id="kind">Garage</div>
+                    <div class="v-title" id="label"></div>
+                </div>
+                <input class="v-input garage__search" id="search" type="text" placeholder="Search name or plate" maxlength="24" autocomplete="off">
+                <button type="button" class="garage__x" data-close title="Close">×</button>
+            </header>
+            <div class="garage__list" id="list"></div>
+            <footer class="garage__foot v-faint" id="foot"></footer>
         </div>
-        <script src="script.js"></script>
-    </body>
+    </div>
+    <script src="app.js"></script>
+</body>
 </html>

@@ -1,10 +1,33 @@
 Config = {}
-Config.AutoRespawn = true          -- true == stores cars in garage on restart | false == doesnt modify car states
-Config.VisuallyDamageCars = true   -- true == damage car on spawn | false == no damage on spawn
-Config.SharedGarages = false       -- true == take any car from any garage | false == only take car from garage stored in
-Config.ClassSystem = false         -- true == restrict vehicles by class | false == any vehicle class in any garage
-Config.FuelResource = 'LegacyFuel' -- supports any that has a GetFuel() and SetFuel() export
-Config.Warp = true                 -- true == warp player into vehicle | false == vehicle spawns without warping
+
+-- vanta-target for opening garages on foot (on by default; `setr UseTarget false` in server.cfg for [E] prompts).
+-- Parking always uses an [E] prompt, since targeting doesn't work from inside a vehicle.
+Config.UseTarget = GetConvar('UseTarget', 'true') ~= 'false' and GetResourceState('vanta-target') ~= 'missing'
+
+-- What happens to vehicles that were left out when the server (or this resource) starts.
+-- true: they go back to the garage they were last in (like qb-garages). false: they go to the depot, where
+-- they cost Config.DepotFee to get back. Vehicles that still exist on the map are left alone either way, and
+-- a depot price set by the police is never wiped.
+Config.AutoRespawn = true
+Config.DepotFee = 500              -- for lost vehicles (left out, gone from the map, no depot price of their own)
+Config.ReleaseSeized = false       -- true: vehicles the police seized (state 2) can also be paid out at a depot
+
+Config.VisuallyDamageCars = true   -- broken doors, windows and tyres come back the way they were parked
+Config.SharedGarages = false       -- true: public garages show all your parked vehicles, not just the ones parked there
+Config.SharedJobGarages = false    -- true: everyone in the job / gang can see and take every vehicle parked in its garage
+Config.ClassSystem = false         -- true: a garage only takes the vehicle classes in its `category`
+Config.FuelResource = 'LegacyFuel' -- any fuel resource with GetFuel / SetFuel exports (else the game's own fuel level)
+Config.Warp = true                 -- put the player in the driver's seat when the vehicle comes out
+Config.DefaultGarage = 'pillboxgarage' -- vehicles with no garage set (e.g. just bought) show up here
+
+-- Distances the server checks (metres)
+Config.InteractDistance = 15.0     -- player to the garage point, to list or take out vehicles
+Config.ParkDistance = 15.0         -- vehicle to the garage point (or one of its spawn points), to park
+Config.SpawnClearance = 3.0        -- a spawn point is free when no vehicle is closer than this
+
+-- House garages need a housing resource with qb-houses's hasKey export and the houselocations table.
+-- Without one, house garages simply aren't there (nothing breaks).
+Config.HouseResources = { 'vanta-houses', 'qb-houses' }
 
 -- https://docs.fivem.net/natives/?_0x29439776AAA00A62
 Config.VehicleClass = {
